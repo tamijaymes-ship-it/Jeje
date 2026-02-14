@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendEase - Attendance Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+<header>
+        <div class="logo">
+            <img src="images/attendeaselogo.jpg" alt="AttendEase Logo">
+            <span class="title">AttendEase</span>
+        </div>
+        <nav>
+            <a href="#hero" title="Home">
+                <img src="images/3d-home-icon-free-png.webp" alt="Home Icon">
+            </a>
+            <a href="#attendance-calculator" title="Attendance Calculator">
+                <img src="images/attendencecalculator-icon.png" alt="Calculator Icon">
+            </a>
+            <a href="#mst-section" title="Multi-Subject Tracker">
+                <img src="images/msticon.png" alt="Tracker Icon">
+            </a>
+            <a href="#" id="how-it-works-toggle" title="How It Works">
+    <img src="images/questionmark.png" alt="How It Works Icon">
+</a>
+            <a href="#" title="About Us">
+                <img src="images/about me.png" alt="About Us Icon">
+            </a>
+            <a href="#footer-block" title="Contact">
+                <img src="images/contact.png" alt="Contact Icon">
+            </a>
+        </nav>  
+</header>
+<!-- Hero Section with Background Image -->
+<section id="hero" class="hero-section">
+    <div class="hero-content">
+        <h1>Welcome to AttendEase</h1>
+        <h2>Your Smart Attendance Tracker</h2>
+        <button class="cta-button" onclick="location.href='#attendance-calculator'">Get Started</button>
+    </div>
+</section>
+<!-- Attendance Calculator Section -->
+ <section id="white-and-blue">
+<section id="attendance-calculator" class="content-section">
+    <div class="calculator-card">
+        <h2>🎓 Attendance Calculator</h2>
+        
+        <div class="input-group">
+            <label for="attended">📌 Classes Attended:</label>
+            <input type="number" id="attended" placeholder="Enter attended classes" min="0">
+        </div>
+
+        <div class="input-group">
+            <label for="total">📊 Total Classes:</label>
+            <input type="number" id="total" placeholder="Enter total classes" min="0">
+        </div>
+
+        <button class="calculate-btn" onclick="calculateAttendance()">🧮 Calculate</button>
+
+        <div id="attendance-result"></div>
+        <!-- Attendance Prediction Inputs -->
+<div id="prediction-section">
+    <div class="input-group">
+    <label for="bunk-classes">Classes to Bunk:</label>
+    <input type="number" id="bunk-classes" placeholder="Enter classes to bunk" min="0">
+    </div>
+    <div class="input-group">
+    <label for="attend-classes">Classes to Attend:</label>
+    <input type="number" id="attend-classes" placeholder="Enter classes to attend" min="0">
+    </div>
+    <button id="predict-btn">🔮 Predict Attendance</button>
+</div>
+<!-- Attendance Prediction Output -->
+<div id="prediction-result"></div>
+    </div>
+</section>
+<!-- Multiple Subject Tracker Section -->
+<section id="mst-section" class="mst-container">
+    <h2>📊 Multiple Subject Tracker</h2>
+
+    <!-- Input Form -->
+    <div id="mst-input">
+        <label>📘 Subject:</label>
+        <input type="text" id="mst-subject" placeholder="Enter Subject" required>
+
+        <label>✅ Classes Attended:</label>
+        <input type="number" id="mst-attended" placeholder="Attended Classes" required>
+
+        <label>📊 Total Classes:</label>
+        <input type="number" id="mst-total" placeholder="Total Classes" required>
+
+        <!-- Action Buttons -->
+        <button id="add-btn">➕ Add Subject</button>
+        <button id="calc-btn">📊 Calculate</button>
+    </div>
+
+    <!-- Attendance Table -->
+    <table id="mst-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Subject</th>
+                <th>Attendance</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <!-- Attendance Summary -->
+    <div id="mst-result"></div>
+</section>
+</section>
+<!-- Sidebar -->
+<!-- How It Works Sidebar -->
+<aside id="how-it-works-sidebar" class="sidebar">
+    <h3>How It Works</h3>
+    <ul>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#step-by-step">Step-by-Step Guide</a></li>
+        <li><a href="#formula-explanation">Formula Explanation</a></li>
+    </ul>
+    <div id="sidebar-content">
+        <!-- Introduction Section -->
+        <div id="introduction" class="section">
+            <h4>Introduction</h4>
+            <p>This tool helps you track your attendance and calculates how many classes you need to attend to maintain 75% attendance.</p>
+        </div>
+        <!-- Step-by-Step Guide -->
+<!-- Step-by-Step Guide -->
+<div id="step-by-step" class="section">
+    <h4>Step-by-Step Guide</h4>
+
+    <h5 style="color: rgb(126, 48, 161); ;font-size: 15px;">Step 1: Calculate Your Attendance</h5>
+    <p>
+        1. Enter the following details in the provided fields: <br> 
+           - Classes Attended  <br> 
+           - Total Classes <br> 
+        2. Click the <strong>"Calculate"</strong> button. <br>  
+        3. View your attendance result: <br>  
+           - If your attendance is 75% or above, it shows how many classes you can bunk.<br>   
+           - If your attendance is below 75%, it shows how many classes you need to attend to reach 75%.<br>   
+    </p>
+
+    <h5 style="color:  rgb(126, 48, 161); ;font-size: 15px;">Step 2: Add Subject-Wise Attendance</h5>
+    <p>
+        1. For each subject, enter the following details:  <br> 
+           - Subject Name <br> 
+           - Classes Attended <br> 
+           - Total Classes  <br> 
+        2. Click the <strong>"Add Subject"</strong> button to save the subject.  <br> 
+        3. Repeat this process for all your subjects.  <br> 
+        4. A table will display each subject with its attendance percentage. <br>  
+    </p>
+
+    <h5 style="color: rgb(126, 48, 161); ;font-size: 15px;">Step 3: Check Overall Attendance</h5>
+    <p>
+        1. After adding all subjects, click the <strong>"Calculate Overall"</strong> button. <br>  
+        2. View your total attendance across all subjects. <br>  
+        3. If any subject is below 75%, it will:  <br> 
+           - Highlight those subjects.  <br> 
+           - Show how many more classes you need to attend to reach 75%.  <br> 
+    </p>
+
+    <h5 style="color: rgb(126, 48, 161); ;font-size: 15px;">Step 4: Predict Future Attendance</h5>
+    <p>
+        1. Enter your current attendance details: <br>  
+           - Classes Attended  <br> 
+           - Total Classes <br> 
+        2. Enter the number of:  <br> 
+           - Classes you plan to bunk<br> 
+           - Classes you will attend <br> 
+        3. Click the <strong>"Predict"</strong> button.  <br> 
+        4. View your predicted attendance based on your inputs.  <br> 
+    </p>
+
+    <h5 style="color: rgb(126, 48, 161); font-size: 15px;">Step 5: Explore More Information</h5>
+    <p>
+        1. Click on <strong>"How It Works"</strong> anytime to revisit this guide.  <br> 
+        2. Use the <strong>"About Us"</strong> section to learn more about the website and its purpose. <br>  
+    </p>
+    <div id="formula-explanation">
+    <h5>Formula Explanation</h5>
+    <p>
+        <strong>Attendance (%)</strong> = (Classes Attended ÷ Total Classes) × 100<br>
+        <strong>Classes Needed</strong> = (0.75 × Total Classes) – Classes Attended
+    </p>
+</div>
+</div>
+    </div>
+</aside>
+<!-- About Us Sidebar -->
+<aside id="about-us-sidebar" class="sidebar">
+    <h3>About Us</h3>
+    <ul>
+        <li><a href="#about-attendease">About AttendEase</a></li>
+        <li><a href="#our-mission">Our Mission</a></li>
+    </ul>
+
+    <div id="about-sidebar-content">
+        <div id="about-attendease" class="section">
+            <h4>About AttendEase</h4>
+            <p>
+                AttendEase is an advanced attendance tracking platform, born from the recognition that modern educational environments demand more than traditional attendance systems can offer. We've meticulously designed AttendEase to bridge the gap between simple attendance logging and comprehensive academic insight. Our platform is not just a tool, but a strategic asset for both students and educators, fostering a culture of accountability and proactive engagement.
+            </p>
+            <p>
+                AttendEase empowers students with unprecedented control over their attendance records. They can easily track their presence, understand their attendance percentages in real-time, and identify potential areas for improvement. This level of self-awareness transforms attendance tracking from a passive chore into an active component of their academic journey. Educators, on the other hand, gain access to rich, actionable data that simplifies administrative tasks and enhances their ability to support students.
+            </p>
+            <p>
+                Our platform delivers automated reporting, insightful analytics, and predictive capabilities, enabling educators to quickly identify students who may require additional support. This proactive approach ensures that no student is left behind, and that educators can focus on what truly matters: teaching and mentoring. AttendEase's adaptability makes it suitable for a wide range of educational settings, from traditional classrooms to the dynamic landscape of online learning.
+            </p>
+            <p>
+                Beyond basic tracking, AttendEase incorporates predictive analytics, a forward-thinking feature that allows users to anticipate potential attendance challenges. This enables proactive interventions, fostering a culture of academic responsibility and continuous improvement. We are committed to staying at the forefront of educational technology, continuously evolving our platform to meet the changing needs of the education sector.
+            </p>
+        </div>
+
+        <div id="our-mission" class="section">
+            <h4>Our Mission</h4>
+            <p>
+                Our mission is to revolutionize attendance tracking, transforming it into a seamless and insightful experience for both students and educators. We are dedicated to providing a comprehensive, accessible, and reliable platform that enhances the overall educational journey. By bridging the gap between attendance management and academic success, we aim to empower students to take an active role in their learning.
+            </p>
+            <p>
+                We strive to foster a culture of accountability, self-awareness, and proactive engagement. By delivering real-time insights and predictive analytics, we enable users to make informed decisions and take timely actions to improve attendance and academic performance. Our goal is to simplify the complexities of attendance management, allowing educators to focus on their core mission: teaching, mentoring, and inspiring.
+            </p>
+            <p>
+                AttendEase is committed to automating administrative tasks, providing clear and actionable reports, and facilitating effective communication between students and educators. We believe in fostering a culture of transparency and collaboration, where attendance data is used to support and enhance the learning process. Our dedication to continuous improvement drives us to incorporate the latest technologies and adapt to the evolving needs of the education sector.
+            </p>
+            <p>
+                We are driven by the belief that technology can make education more accessible, efficient, and impactful. By creating a user-centric platform that prioritizes simplicity and effectiveness, we aim to set new standards for attendance management. Our vision is to contribute to a future where every student has the opportunity to thrive, supported by technology that is both intuitive and transformative.
+            </p>
+            <p>
+                At the heart of AttendEase is a commitment to building a community where feedback drives innovation. We believe in the power of technology to transform education, and we are dedicated to making that vision a reality. Our goal is to ensure that AttendEase remains a valuable and indispensable asset for the education sector, consistently evolving to meet its dynamic needs.
+            </p>
+        </div>
+    </div>
+</aside>
+
+<!-- Footer -->
+<footer id="site-footer">
+    <!-- Navigation Links -->
+    <div class="footer-nav">
+        <nav>
+        <a href="#hero">Home</a>
+        <a href="#attendance-calculator">Attendance Calculator</a>
+        <a href="#mst-section">Multi-Subject Tracker</a>
+        <a href="#"  id="how-it-works-toggle">How It Works</a>
+        <a href="#" title="About Us">About Us</a>
+        <a href="#footer-block">Contact Us</a>
+    </nav>
+    </div>
+
+    <!-- Contact Information -->
+    <div id="footer-block" class="footer-contact">
+        <p>📧 <a href="mailto:support@attendease.com">support@attendease.com</a></p>
+        <p>📞 +91-7337403602</p>
+    </div>
+
+    <!-- Copyright and Credit -->
+    <div class="footer-bottom">
+        <p>© 2025 AttendEase. All Rights Reserved.</p>
+        <p>Built with ❤ for Students</p>
+    </div>
+</footer>
